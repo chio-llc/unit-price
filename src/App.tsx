@@ -70,19 +70,19 @@ export function App() {
   }
 
   return (
-    <div className="min-h-svh bg-[linear-gradient(180deg,oklch(0.97_0.015_240),oklch(0.93_0.03_230))] text-foreground">
-      <header className="border-b bg-card/80">
+    <div className="min-h-svh bg-[radial-gradient(800px_360px_at_0%_-8%,oklch(0.93_0.04_190),transparent_55%),radial-gradient(640px_320px_at_100%_0%,oklch(0.94_0.03_280),transparent_50%),oklch(0.975_0.006_250)] text-foreground">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#14181f]/95 text-white backdrop-blur">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-3 px-4 py-4">
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-semibold tracking-tight">Unit Price</h1>
-            <p className="text-sm text-muted-foreground">Which package is actually cheaper?</p>
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[#b7c4d6] uppercase">Shelf math</p>
+            <h1 className="font-heading text-3xl leading-none tracking-tight">Unit Price</h1>
           </div>
-          <DonateButton />
+          <DonateButton className="bg-white text-[#14181f] hover:bg-white/90" />
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-4">
-        <section className="rounded-2xl border bg-card p-4">
+      <main className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-6">
+        <section className="panel p-5">
           <p className="text-sm text-muted-foreground">
             Enter the shelf price and the package size. Weight, volume, and count are compared in their own groups, so ounces are not matched against fluid ounces.
           </p>
@@ -127,8 +127,8 @@ export function App() {
         </section>
 
         {rows.length === 0 && (
-          <section className="rounded-2xl border border-dashed bg-card px-4 py-10 text-center">
-            <p className="font-medium">No packages yet</p>
+          <section className="panel border-dashed px-4 py-12 text-center">
+            <p className="font-heading text-xl">No packages yet</p>
             <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
               Add two sizes of the same thing, like a 32 fl oz carton and a gallon, and the lower unit price is marked.
             </p>
@@ -147,7 +147,7 @@ export function App() {
           const maxPrice = validPrices.length > 0 ? Math.max(...validPrices) : 0
           return (
             <section key={group.dimension} className="flex flex-col gap-2">
-              <h2 className="text-sm font-medium">{group.label}</h2>
+              <h2 className="font-heading text-lg tracking-tight">{group.label}</h2>
               {group.rows.filter((row) => row.valid).length < 2 && (
                 <p className="text-xs text-muted-foreground">Add another package in this group to see a better buy.</p>
               )}
@@ -163,8 +163,8 @@ export function App() {
                       key={row.id}
                       className={
                         isWinner
-                          ? "rounded-2xl border border-emerald-700/40 bg-card p-3 ring-2 ring-emerald-600"
-                          : "rounded-2xl border bg-card p-3"
+                          ? "panel relative overflow-hidden p-4 ring-1 ring-emerald-600/25 before:absolute before:inset-y-4 before:left-0 before:w-1 before:rounded-full before:bg-emerald-600"
+                          : "panel p-4"
                       }
                     >
                       <div className="flex flex-wrap items-center gap-2">
@@ -195,7 +195,7 @@ export function App() {
                         <select
                           aria-label={`Unit for ${row.name || "package"}`}
                           value={row.unit}
-                          className="h-8 rounded-lg border border-input bg-transparent px-2 text-sm"
+                          className="h-10 rounded-xl border border-input bg-white px-2.5 text-sm"
                           onChange={(event) => update(row.id, { unit: event.target.value as UnitId })}
                         >
                           {UNITS.map((unit) => (
@@ -215,7 +215,7 @@ export function App() {
                         </Button>
                       </div>
                       <div className="mt-3 flex items-baseline justify-between gap-3">
-                        <p className="text-lg font-semibold tabular-nums">
+                        <p className="font-heading text-2xl tracking-tight tabular-nums">
                           {compared.valid ? (
                             <>
                               {formatUnitPrice(compared.unitPrice)}
@@ -226,7 +226,7 @@ export function App() {
                           )}
                         </p>
                         {isWinner && (
-                          <span className="rounded-full bg-emerald-700 px-2 py-0.5 text-xs font-medium text-white">
+                          <span className="rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-medium tracking-wide text-white uppercase">
                             {tied ? "Tied" : "Better buy"}
                           </span>
                         )}
