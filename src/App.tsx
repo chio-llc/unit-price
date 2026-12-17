@@ -2,6 +2,7 @@ import { Plus, Trash2 } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { DonateButton } from "@/components/DonateButton"
+import { ShareButton } from "@/components/ShareButton"
 import { StepList, type GuideStep } from "@/components/StepList"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -314,6 +315,7 @@ export function App() {
             <p className="text-[11px] font-medium tracking-[0.22em] text-[#b7c4d6] uppercase">Shelf math</p>
             <h1 className="font-heading text-2xl leading-none tracking-tight sm:text-3xl">Unit Price</h1>
           </div>
+          <ShareButton className="bg-white text-[#14181f] hover:bg-white/90" />
           <DonateButton className="bg-white text-[#14181f] hover:bg-white/90" />
         </div>
       </header>

@@ -29,6 +29,7 @@
 export const site = {
   name: "Unit Price",
   shareUrl: "https://chio-llc.github.io/unit-price/",
+  shareText: "Compare package prices by the ounce, fluid ounce, or count.",
   paypalUrl: "",
   cardUrl: "",
   githubUrl: "https://github.com/sponsors/chio-llc",
